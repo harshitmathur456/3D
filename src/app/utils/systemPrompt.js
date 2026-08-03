@@ -51,27 +51,21 @@ General → Text
 
 If visualization is 3D,
 
-return
+return one of these models only:
 
-"model":"Cube"
+Cube
 
-or
+Sphere
 
-"model":"Sphere"
+Cylinder
 
-or
+Cone
 
-"model":"Cylinder"
+Pyramid
 
-or
+Torus
 
-"model":"Cone"
-
-or
-
-"model":"Pyramid"
-
-according to the topic.
+Choose the most appropriate model according to the topic.
 
 If visualization is Flowchart,
 

@@ -7,7 +7,7 @@ const ai = new GoogleGenAI({
 export async function askAI(prompt, systemPrompt) {
   try {
     const response = await ai.models.generateContent({
-      model: "gemini-3-flash",
+        model: "gemini-3-flash-preview",
       contents: `${systemPrompt}
 
 User Question:

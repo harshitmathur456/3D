@@ -3,17 +3,19 @@
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 
-// Cube
+/* ---------------- Cube ---------------- */
+
 function Cube() {
   return (
     <mesh rotation={[0.5, 0.5, 0]}>
       <boxGeometry args={[2, 2, 2]} />
-      <meshStandardMaterial color="#2563eb" />
+      <meshStandardMaterial color="#3b82f6" />
     </mesh>
   );
 }
 
-// Sphere
+/* ---------------- Sphere ---------------- */
+
 function Sphere() {
   return (
     <mesh>
@@ -23,7 +25,8 @@ function Sphere() {
   );
 }
 
-// Cylinder
+/* ---------------- Cylinder ---------------- */
+
 function Cylinder() {
   return (
     <mesh>
@@ -33,20 +36,61 @@ function Cylinder() {
   );
 }
 
+/* ---------------- Cone ---------------- */
+
+function Cone() {
+  return (
+    <mesh>
+      <coneGeometry args={[1.5, 3, 32]} />
+      <meshStandardMaterial color="#ef4444" />
+    </mesh>
+  );
+}
+
+/* ---------------- Torus ---------------- */
+
+function Torus() {
+  return (
+    <mesh>
+      <torusGeometry args={[1.5, 0.5, 32, 100]} />
+      <meshStandardMaterial color="#8b5cf6" />
+    </mesh>
+  );
+}
+
+/* ---------------- Pyramid ---------------- */
+
+function Pyramid() {
+  return (
+    <mesh>
+      <coneGeometry args={[2, 3, 4]} />
+      <meshStandardMaterial color="#facc15" />
+    </mesh>
+  );
+}
+
+/* ===================================================== */
+
 export default function ThreeDViewer({ model }) {
 
   const modelName = model?.toLowerCase() || "";
+  console.log("3D Viewer Model:", modelName);
 
   return (
 
-    <div className="mt-8 h-[600px] w-[950px] rounded-2xl overflow-hidden bg-white">
+    <div className="mt-8 h-[650px] w-[950px] rounded-2xl overflow-hidden bg-white shadow-2xl">
 
-      <Canvas camera={{ position: [4, 4, 4], fov: 50 }}>
+      <Canvas camera={{ position: [5, 5, 5], fov: 50 }}>
 
         <ambientLight intensity={2} />
 
         <directionalLight
           position={[5, 5, 5]}
+          intensity={3}
+        />
+
+        <pointLight
+          position={[-5, 5, 5]}
           intensity={2}
         />
 
@@ -56,10 +100,16 @@ export default function ThreeDViewer({ model }) {
 
         {modelName.includes("cylinder") && <Cylinder />}
 
+        {modelName.includes("cone") && <Cone />}
+
+        {modelName.includes("torus") && <Torus />}
+
+        {modelName.includes("pyramid") && <Pyramid />}
+
         <OrbitControls
           enableZoom
-          enablePan
           enableRotate
+          enablePan
         />
 
       </Canvas>
