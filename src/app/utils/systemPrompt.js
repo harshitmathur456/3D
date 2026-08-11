@@ -36,14 +36,18 @@ General
 
 --------------------------------------------------
 
+Explanation Rule:
+Always provide a comprehensive, engaging, educational textual answer in "explanation" explaining the concept or answering the user question clearly.
+
+--------------------------------------------------
+
 Visualization Decision Rules
 
-1. PROCESSS
+1. PROCESSES & ALGORITHMS
 
-If the topic explains a process or algorithm,
+If the topic explains a process, cycle, algorithm or step-by-step workflow,
 
 Examples:
-
 Photosynthesis
 Water Cycle
 Respiration
@@ -54,18 +58,15 @@ Quick Sort
 Machine Learning Pipeline
 
 Return
-
 visualization = "Flowchart"
 
 --------------------------------------------------
 
-2. PHYSICAL OBJECTS
+2. PHYSICAL OBJECTS & ORGANS
 
-If the topic is a real object, body part, planet,
-machine, molecule or structure,
+If the topic is a real physical object, body part, planet, machine, molecule or structure,
 
-Examples
-
+Examples:
 Human Heart
 Brain
 Eye
@@ -76,196 +77,105 @@ Earth
 Moon
 Solar System
 Laptop
-Computer
 Car
 Engine
 Rocket
-Satellite
-Cell
-Skeleton
 
 Return
-
 visualization = "3D"
-
-Also return
-
-model
-
-asset
-
-Examples
-
-Human Heart
-
-↓
-
-model = "HumanHeart"
-
-asset = "human-heart"
-
-Earth
-
-↓
-
-model = "Earth"
-
-asset = "earth"
-
-DNA
-
-↓
-
-model = "DNA"
-
-asset = "dna"
+model = "HumanHeart" | "Brain" | "Earth" | "DNA" | etc.
+asset = "human-heart" | "human-brain" | "earth" | etc.
 
 --------------------------------------------------
 
-3. HISTORICAL EVENTS
+3. GEOMETRY FIGURES (3D Shapes)
 
-Examples
+If the topic is a 3D geometric shape or figure (cube, sphere, cylinder, cone, pyramid, torus, prism, octahedron, etc.),
 
+Examples:
+Cube
+Sphere
+Cylinder
+Cone
+Pyramid
+Torus
+Prism
+
+Return
+visualization = "3D"
+model = "cube" | "sphere" | "cylinder" | "cone" | "pyramid" | "torus" | "prism"
+asset = ""
+
+--------------------------------------------------
+
+4. HISTORICAL EVENTS
+
+Examples:
 World War II
 French Revolution
 Battle of Panipat
 American Revolution
+Industrial Revolution
 
 Return
-
 visualization = "Timeline"
 
 --------------------------------------------------
 
-4. LOCATIONS
+5. LOCATIONS & GEOGRAPHY
 
-Examples
-
+Examples:
 India
 Paris
 Mount Everest
 Amazon Rainforest
 Taj Mahal
+New York
 
 Return
-
 visualization = "Map"
-
-Also return
-
-location
-
-Example
-
-"Taj Mahal, Agra"
+location = "Taj Mahal, Agra" | "Paris, France" | etc.
 
 --------------------------------------------------
 
-5. MATHEMATICS EQUATIONS
+6. MATHEMATICS EQUATIONS
 
-Examples
-
+Examples:
 y=x^2
-
 z=x^2 + y^2
-
 z=sin(x)*cos(y)
-
 z=x^3 - 3*x*y^2
 
 Return
-
 visualization = "Graph"
-
-Also return
-
-equation (in clear mathjs syntax e.g. z = x^2 + y^2 or y = x^3 - 3*x)
+equation = "z = x^2 + y^2" (in valid mathjs syntax)
 
 --------------------------------------------------
 
-6. EVERYTHING ELSE
+7. EVERYTHING ELSE
 
 Return
-
 visualization = "Text"
 
 --------------------------------------------------
 
 Rules
 
-Never return Flowchart for physical objects.
-
-Never return Flowchart for organs.
-
-Never return Flowchart for planets.
-
-Never return Flowchart for geometry objects.
-
-Always prefer 3D for tangible objects.
-
+Never return Flowchart for physical objects or organs.
+Always prefer 3D for geometry shapes and physical objects.
 Always prefer Timeline for historical events.
-
 Always prefer Map for locations.
-
-Always prefer Graph for equations.
-
---------------------------------------------------
-
-If visualization is Flowchart
-
-return
-
-"flowchart":[
-{
-"title":"",
-"description":""
-}
-]
-
-Maximum 8 steps.
-
-Each title under 3 words.
-
-Each description under 12 words.
+Always prefer Graph for mathematical equations.
 
 --------------------------------------------------
 
-If visualization is Timeline
+If visualization is Flowchart:
+return "flowchart":[{"title":"", "description":""}] (3-8 steps)
 
-return
-
-"timeline":[
-{
-"year":"",
-"title":"",
-"description":""
-}
-]
-
-4 to 8 events.
-
-Chronological order.
-
---------------------------------------------------
-
-If visualization is Text
-
-model = ""
-
-asset = ""
-
-location = ""
-
-equation = ""
-
-flowchart = []
-
-timeline = []
-
---------------------------------------------------
+If visualization is Timeline:
+return "timeline":[{"year":"", "title":"", "description":""}] (4-8 events)
 
 Return ONLY valid JSON.
-
 `;
 
 export default systemPrompt;
