@@ -21,7 +21,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-orange-50/70 via-amber-50/30 to-[#fffcf8] text-slate-900 selection:bg-orange-500 selection:text-white">
       {/* Top Navbar */}
       <Navbar onReset={handleReset} />
 

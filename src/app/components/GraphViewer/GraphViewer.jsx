@@ -102,11 +102,11 @@ export default function GraphViewer({ equation }) {
 
   const render2DPlot = () => (
     plot2DData.error ? (
-      <div className="rounded-xl bg-red-500/20 p-8 text-center text-white border border-red-500/30 font-mono">
+      <div className="rounded-xl bg-red-100 p-8 text-center text-red-700 border border-red-200 font-mono">
         ❌ Invalid Equation: {plot2DData.error}
       </div>
     ) : (
-      <div className="rounded-2xl bg-slate-900 p-5 shadow-2xl overflow-hidden border border-slate-800">
+      <div className="rounded-2xl bg-white p-5 shadow-xl border border-orange-200 overflow-hidden">
         <Plot
           data={plot2DData.data}
           layout={{
@@ -114,26 +114,26 @@ export default function GraphViewer({ equation }) {
             height: 550,
             title: {
               text: `2D Line Plot for ${equation}`,
-              font: { size: 18, color: "#f8fafc" },
+              font: { size: 18, color: "#0f172a" },
             },
             xaxis: {
               title: "X Axis",
               zeroline: true,
-              zerolinecolor: "#475569",
-              gridcolor: "#334155",
-              tickfont: { color: "#cbd5e1" },
-              titlefont: { color: "#94a3b8" },
+              zerolinecolor: "#cbd5e1",
+              gridcolor: "#f1f5f9",
+              tickfont: { color: "#334155" },
+              titlefont: { color: "#475569" },
             },
             yaxis: {
               title: "Y / Height Axis",
               zeroline: true,
-              zerolinecolor: "#475569",
-              gridcolor: "#334155",
-              tickfont: { color: "#cbd5e1" },
-              titlefont: { color: "#94a3b8" },
+              zerolinecolor: "#cbd5e1",
+              gridcolor: "#f1f5f9",
+              tickfont: { color: "#334155" },
+              titlefont: { color: "#475569" },
             },
-            paper_bgcolor: "#0f172a",
-            plot_bgcolor: "#020617",
+            paper_bgcolor: "#ffffff",
+            plot_bgcolor: "#fffbf7",
           }}
           config={{
             responsive: true,
@@ -150,10 +150,10 @@ export default function GraphViewer({ equation }) {
   return (
     <div className="mt-8 w-full max-w-6xl">
       {/* Dimension & Control Bar */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-900/90 p-3.5 backdrop-blur border border-slate-800 shadow-xl">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white p-3.5 border border-orange-200 shadow-md">
         <div className="flex items-center gap-2">
-          <span className="text-sm font-semibold text-slate-300">Graph Mode:</span>
-          <span className="text-xs text-slate-400 font-mono">
+          <span className="text-sm font-bold text-slate-800">Graph Mode:</span>
+          <span className="text-xs text-slate-500 font-mono font-semibold">
             ({plot2DData.hasY ? "Multivariable Function" : "Single Variable Function"})
           </span>
         </div>
@@ -161,45 +161,45 @@ export default function GraphViewer({ equation }) {
         <div className="flex flex-wrap items-center gap-3">
           {/* Y Level Input if equation uses variable Y */}
           {(viewMode === "2D" || viewMode === "BOTH") && plot2DData.hasY && (
-            <div className="flex items-center gap-2 bg-slate-950 px-3 py-1.5 rounded-lg border border-slate-800 text-xs">
-              <span className="text-slate-400 font-medium">Constant Y Value (for 2D):</span>
+            <div className="flex items-center gap-2 bg-orange-50 px-3 py-1.5 rounded-lg border border-orange-200 text-xs">
+              <span className="text-orange-900 font-semibold">Constant Y Value (2D):</span>
               <input
                 type="number"
                 step="1"
                 value={yLevel}
                 onChange={(e) => setYLevel(e.target.value)}
-                className="w-14 rounded bg-slate-800 px-2 py-0.5 text-white border border-slate-700 focus:outline-none text-xs font-mono text-center"
+                className="w-14 rounded bg-white px-2 py-0.5 text-slate-900 border border-orange-300 focus:outline-none text-xs font-mono text-center font-bold"
               />
             </div>
           )}
 
-          <div className="flex items-center gap-1.5 bg-slate-950 p-1 rounded-lg border border-slate-800 text-xs font-semibold">
+          <div className="flex items-center gap-1.5 bg-orange-50 p-1 rounded-lg border border-orange-200 text-xs font-bold">
             <button
               onClick={() => setViewMode("BOTH")}
-              className={`flex items-center gap-1.5 rounded-md px-3.5 py-1.5 transition ${
+              className={`flex items-center gap-1.5 rounded-md px-3.5 py-1.5 transition cursor-pointer ${
                 viewMode === "BOTH"
-                  ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 text-white shadow-md"
+                  : "text-slate-600 hover:text-orange-700"
               }`}
             >
               🌗 Both (3D + 2D)
             </button>
             <button
               onClick={() => setViewMode("3D")}
-              className={`flex items-center gap-1.5 rounded-md px-3.5 py-1.5 transition ${
+              className={`flex items-center gap-1.5 rounded-md px-3.5 py-1.5 transition cursor-pointer ${
                 viewMode === "3D"
-                  ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 text-white shadow-md"
+                  : "text-slate-600 hover:text-orange-700"
               }`}
             >
               🧊 3D Graph Only
             </button>
             <button
               onClick={() => setViewMode("2D")}
-              className={`flex items-center gap-1.5 rounded-md px-3.5 py-1.5 transition ${
+              className={`flex items-center gap-1.5 rounded-md px-3.5 py-1.5 transition cursor-pointer ${
                 viewMode === "2D"
-                  ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 text-white shadow-md"
+                  : "text-slate-600 hover:text-orange-700"
               }`}
             >
               📈 2D Line Plot Only

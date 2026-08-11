@@ -22,7 +22,6 @@ export default function SearchBar({ activeQuery, onQueryHandled }) {
   const [copied, setCopied] = useState(false);
   const [isListening, setIsListening] = useState(false);
 
-  // If query passed from subject card selection
   useEffect(() => {
     if (activeQuery) {
       setQuery(activeQuery);
@@ -139,9 +138,9 @@ export default function SearchBar({ activeQuery, onQueryHandled }) {
     <div className="mt-8 flex flex-col items-center gap-6 w-full px-4 max-w-5xl">
       {/* Search Input Bar with Action Buttons */}
       <div className="flex flex-col gap-3 w-full max-w-3xl">
-        <div className="relative flex items-center w-full shadow-2xl rounded-2xl bg-slate-900/90 border border-slate-800 focus-within:border-blue-500/80 transition-all p-2">
+        <div className="relative flex items-center w-full shadow-xl shadow-orange-500/5 rounded-2xl bg-white/95 border border-orange-200/90 focus-within:border-orange-500 transition-all p-2">
           {/* Search Icon */}
-          <span className="pl-3 text-slate-400 text-xl">🔍</span>
+          <span className="pl-3 text-orange-500 text-xl">🔍</span>
 
           <input
             type="text"
@@ -149,7 +148,7 @@ export default function SearchBar({ activeQuery, onQueryHandled }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleAskAI()}
-            className="w-full bg-transparent px-3 py-3 text-base sm:text-lg text-white outline-none placeholder:text-slate-500 font-normal"
+            className="w-full bg-transparent px-3 py-3 text-base sm:text-lg text-slate-900 outline-none placeholder:text-slate-400 font-normal"
           />
 
           {/* Voice Input Button */}
@@ -159,8 +158,8 @@ export default function SearchBar({ activeQuery, onQueryHandled }) {
             title="Voice Search"
             className={`p-2.5 rounded-xl transition text-lg ${
               isListening
-                ? "bg-red-500/20 text-red-400 animate-pulse border border-red-500/30"
-                : "text-slate-400 hover:text-white hover:bg-slate-800"
+                ? "bg-red-100 text-red-600 animate-pulse border border-red-300"
+                : "text-slate-400 hover:text-orange-600 hover:bg-orange-50"
             }`}
           >
             🎙️
@@ -172,7 +171,7 @@ export default function SearchBar({ activeQuery, onQueryHandled }) {
               type="button"
               onClick={handleClear}
               title="Clear Search"
-              className="p-2.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition text-sm"
+              className="p-2.5 text-slate-400 hover:text-slate-700 hover:bg-orange-50 rounded-xl transition text-sm"
             >
               ✕
             </button>
@@ -182,7 +181,7 @@ export default function SearchBar({ activeQuery, onQueryHandled }) {
           <button
             onClick={() => handleAskAI()}
             disabled={loading}
-            className="ml-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 px-6 py-3 text-sm sm:text-base font-bold text-white shadow-lg shadow-blue-500/20 transition-all hover:from-blue-500 hover:to-cyan-400 hover:scale-105 active:scale-95 disabled:opacity-50 flex items-center gap-2"
+            className="ml-2 rounded-xl bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 px-6 py-3 text-sm sm:text-base font-bold text-white shadow-lg shadow-orange-500/25 transition-all hover:from-orange-600 hover:to-amber-600 hover:scale-105 active:scale-95 disabled:opacity-50 flex items-center gap-2"
           >
             {loading ? (
               <>
@@ -197,7 +196,7 @@ export default function SearchBar({ activeQuery, onQueryHandled }) {
 
         {/* Preset Prompt Pills */}
         <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-          <span className="text-xs font-semibold text-slate-400 font-mono mr-1">Try Examples:</span>
+          <span className="text-xs font-semibold text-slate-500 font-mono mr-1">Try Examples:</span>
           {samplePrompts.map((item, idx) => (
             <button
               key={idx}
@@ -205,7 +204,7 @@ export default function SearchBar({ activeQuery, onQueryHandled }) {
                 setQuery(item.query);
                 handleAskAI(item.query);
               }}
-              className="rounded-full bg-slate-900/90 hover:bg-slate-800 px-3 py-1 text-xs font-medium text-slate-300 hover:text-white border border-slate-800 hover:border-blue-500/40 transition-all hover:scale-105"
+              className="rounded-full bg-white hover:bg-orange-50 px-3 py-1 text-xs font-semibold text-slate-700 hover:text-orange-700 border border-orange-200/80 hover:border-orange-400 shadow-xs transition-all hover:scale-105"
             >
               {item.label}
             </button>
@@ -215,21 +214,21 @@ export default function SearchBar({ activeQuery, onQueryHandled }) {
 
       {/* AI Answer & Visualizer Container */}
       {reply && (
-        <div className="mt-4 w-full rounded-2xl bg-slate-900/90 backdrop-blur-2xl p-6 sm:p-8 text-white shadow-2xl border border-slate-800 flex flex-col items-start transition-all">
+        <div className="mt-4 w-full rounded-2xl bg-white/95 backdrop-blur-2xl p-6 sm:p-8 text-slate-900 shadow-2xl shadow-orange-500/10 border border-orange-150 flex flex-col items-start transition-all">
           {/* Header Row */}
           <div className="flex flex-wrap items-center justify-between gap-4 w-full mb-4">
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-100 flex items-center gap-3">
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 flex items-center gap-3">
               📘 {reply.title}
             </h2>
 
             <div className="flex flex-wrap items-center gap-2">
               {reply.subject && (
-                <span className="rounded-full bg-blue-500/10 px-3.5 py-1 text-xs font-semibold text-blue-400 border border-blue-500/20">
+                <span className="rounded-full bg-orange-100 px-3.5 py-1 text-xs font-bold text-orange-800 border border-orange-200">
                   📚 {reply.subject}
                 </span>
               )}
               {reply.visualization && reply.visualization !== "None" && (
-                <span className="rounded-full bg-purple-500/10 px-3.5 py-1 text-xs font-semibold text-purple-400 border border-purple-500/20">
+                <span className="rounded-full bg-amber-100 px-3.5 py-1 text-xs font-bold text-amber-800 border border-amber-200">
                   🎨 {reply.visualization} Mode
                 </span>
               )}
@@ -237,17 +236,17 @@ export default function SearchBar({ activeQuery, onQueryHandled }) {
               {/* Copy Button */}
               <button
                 onClick={handleCopyExplanation}
-                className="flex items-center gap-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-1 text-xs font-semibold text-slate-300 hover:text-white border border-slate-700 transition"
+                className="flex items-center gap-1.5 rounded-lg bg-orange-100/80 hover:bg-orange-200 px-3 py-1 text-xs font-bold text-orange-900 border border-orange-200 transition"
               >
                 {copied ? "✓ Copied!" : "📋 Copy Text"}
               </button>
             </div>
           </div>
 
-          <hr className="mb-6 border-slate-800 w-full" />
+          <hr className="mb-6 border-orange-100 w-full" />
 
           {/* Explanation Text */}
-          <div className="leading-relaxed text-slate-300 text-base font-normal whitespace-pre-line bg-slate-950/60 p-5 rounded-xl border border-slate-800/80 w-full mb-4 shadow-inner">
+          <div className="leading-relaxed text-slate-800 text-base font-normal whitespace-pre-line bg-orange-50/60 p-5 rounded-xl border border-orange-100/90 w-full mb-4 shadow-inner">
             {reply.explanation}
           </div>
 

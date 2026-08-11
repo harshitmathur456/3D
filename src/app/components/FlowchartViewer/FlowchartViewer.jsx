@@ -17,14 +17,14 @@ const CustomFlowStepNode = memo(({ data, isConnectable }) => {
   const isEnd = data.index === data.total - 1;
 
   return (
-    <div className="group relative w-80 rounded-2xl bg-slate-900/90 p-4.5 border border-slate-800/90 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:border-cyan-500/60 hover:shadow-cyan-500/20 hover:-translate-y-1">
+    <div className="group relative w-80 rounded-2xl bg-white p-4.5 border border-orange-200 shadow-xl backdrop-blur-xl transition-all duration-300 hover:border-orange-400 hover:shadow-orange-500/10 hover:-translate-y-1">
       {/* Top Connection Point */}
       {!isStart && (
         <Handle
           type="target"
           position={Position.Top}
           isConnectable={isConnectable}
-          className="!bg-cyan-400 !w-3.5 !h-3.5 !border-2 !border-slate-900 shadow-md"
+          className="!bg-orange-500 !w-3.5 !h-3.5 !border-2 !border-white shadow-md"
         />
       )}
 
@@ -32,34 +32,34 @@ const CustomFlowStepNode = memo(({ data, isConnectable }) => {
       <div className="flex items-center justify-between gap-2 mb-2.5">
         <div className="flex items-center gap-2.5">
           <span
-            className={`flex h-7 w-7 items-center justify-center rounded-lg text-xs font-black shadow-lg ${
+            className={`flex h-7 w-7 items-center justify-center rounded-lg text-xs font-black shadow-md ${
               isStart
                 ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-white"
                 : isEnd
                 ? "bg-gradient-to-r from-purple-500 to-pink-500 text-white"
-                : "bg-gradient-to-r from-blue-600 to-indigo-600 text-white"
+                : "bg-gradient-to-r from-orange-500 to-amber-500 text-white"
             }`}
           >
             {data.index + 1}
           </span>
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-cyan-400 font-mono">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-orange-600 font-mono">
             {isStart ? "🚀 Start" : isEnd ? "🏁 Completion" : `Step ${data.index + 1}`}
           </span>
         </div>
 
-        <span className="text-[10px] text-slate-500 font-mono">
+        <span className="text-[10px] text-slate-400 font-mono font-semibold">
           {data.index + 1} / {data.total}
         </span>
       </div>
 
       {/* Step Title */}
-      <h4 className="text-base font-bold text-slate-100 group-hover:text-cyan-300 transition-colors leading-snug">
+      <h4 className="text-base font-bold text-slate-900 group-hover:text-orange-600 transition-colors leading-snug">
         {data.label}
       </h4>
 
       {/* Step Description */}
       {data.description && (
-        <p className="mt-1.5 text-xs text-slate-400 leading-relaxed font-normal">
+        <p className="mt-1.5 text-xs text-slate-600 leading-relaxed font-normal">
           {data.description}
         </p>
       )}
@@ -70,7 +70,7 @@ const CustomFlowStepNode = memo(({ data, isConnectable }) => {
           type="source"
           position={Position.Bottom}
           isConnectable={isConnectable}
-          className="!bg-cyan-400 !w-3.5 !h-3.5 !border-2 !border-slate-900 shadow-md"
+          className="!bg-orange-500 !w-3.5 !h-3.5 !border-2 !border-white shadow-md"
         />
       )}
     </div>
@@ -110,10 +110,10 @@ export default function FlowchartViewer({ steps = [] }) {
       target: `${i + 2}`,
       type: "smoothstep",
       animated: true,
-      style: { stroke: "#38bdf8", strokeWidth: 2.5 },
+      style: { stroke: "#f97316", strokeWidth: 2.5 },
       markerEnd: {
         type: MarkerType.ArrowClosed,
-        color: "#38bdf8",
+        color: "#f97316",
       },
     });
   }
@@ -121,18 +121,18 @@ export default function FlowchartViewer({ steps = [] }) {
   return (
     <div className="mt-8 flex flex-col gap-3 w-full max-w-5xl">
       {/* Header bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-900/90 px-4 py-3 backdrop-blur border border-slate-800 shadow-lg">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white px-4 py-3 border border-orange-200 shadow-md">
         <div className="flex items-center gap-2">
-          <span className="text-sm font-semibold text-slate-200">⚡ Process Flowchart</span>
-          <span className="rounded-full bg-cyan-500/10 px-3 py-0.5 text-xs font-mono font-semibold text-cyan-400 border border-cyan-500/20">
+          <span className="text-sm font-bold text-slate-800">⚡ Process Flowchart</span>
+          <span className="rounded-full bg-orange-100 px-3 py-0.5 text-xs font-mono font-bold text-orange-800 border border-orange-200">
             {steps.length} Steps
           </span>
         </div>
-        <span className="text-xs text-slate-400 font-medium">💡 Drag canvas to pan • Scroll to zoom</span>
+        <span className="text-xs text-slate-500 font-semibold">💡 Drag canvas to pan • Scroll to zoom</span>
       </div>
 
       {/* Flowchart Canvas Container */}
-      <div className="h-[620px] w-full rounded-2xl overflow-hidden bg-slate-950 shadow-2xl border border-slate-800 relative">
+      <div className="h-[620px] w-full rounded-2xl overflow-hidden bg-[#fffcf8] shadow-xl border border-orange-200 relative">
         <ReactFlow
           nodes={nodes}
           edges={edges}
@@ -140,8 +140,8 @@ export default function FlowchartViewer({ steps = [] }) {
           fitView
           fitViewOptions={{ padding: 0.25 }}
         >
-          <Background variant="dots" gap={24} size={1.5} color="#334155" />
-          <Controls className="!bg-slate-900/90 !border-slate-800 !text-slate-200 !rounded-xl overflow-hidden shadow-xl" />
+          <Background variant="dots" gap={24} size={1.5} color="#fed7aa" />
+          <Controls className="!bg-white !border-orange-200 !text-slate-800 !rounded-xl overflow-hidden shadow-lg" />
         </ReactFlow>
       </div>
     </div>

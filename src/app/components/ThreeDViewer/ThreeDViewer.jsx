@@ -97,18 +97,18 @@ export default function ThreeDViewer({ model, asset }) {
   return (
     <div className="mt-8 flex flex-col gap-3 w-full max-w-5xl">
       {/* Header Info Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-900/90 px-4 py-3 backdrop-blur border border-slate-800 shadow-lg">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white px-4 py-3 border border-orange-200 shadow-md">
         <div className="flex items-center gap-2">
-          <span className="text-sm font-semibold text-slate-200">🧊 Interactive 3D Model</span>
-          <span className="rounded-full bg-blue-500/10 px-3 py-0.5 text-xs font-mono font-semibold text-blue-400 border border-blue-500/20">
+          <span className="text-sm font-bold text-slate-800">🧊 Interactive 3D Model</span>
+          <span className="rounded-full bg-orange-100 px-3 py-0.5 text-xs font-mono font-bold text-orange-800 border border-orange-200">
             {modelName}
           </span>
         </div>
-        <span className="text-xs text-slate-400 font-medium">💡 Drag to rotate 360° • Scroll to zoom</span>
+        <span className="text-xs text-slate-500 font-semibold">💡 Drag to rotate 360° • Scroll to zoom</span>
       </div>
 
       {/* 3D Canvas Container */}
-      <div className="h-[620px] w-full rounded-2xl overflow-hidden bg-slate-950 shadow-2xl border border-slate-800 relative">
+      <div className="h-[620px] w-full rounded-2xl overflow-hidden bg-[#fffaf5] shadow-xl border border-orange-200 relative">
         <Canvas
           shadows
           camera={{
@@ -119,7 +119,7 @@ export default function ThreeDViewer({ model, asset }) {
             antialias: true,
           }}
         >
-          <color attach="background" args={["#090d16"]} />
+          <color attach="background" args={["#fffaf5"]} />
 
           <ambientLight intensity={2.5} />
 

@@ -54,75 +54,56 @@ export default function MapViewer({ location }) {
   }, [location]);
 
   if (loading) {
-
     return (
-
-      <div className="mt-8 rounded-xl bg-white/10 p-8 text-white text-xl">
-
-        🌍 Loading Map...
-
+      <div className="mt-8 rounded-2xl bg-orange-50/80 p-8 text-center text-orange-900 border border-orange-200 text-lg font-bold font-mono">
+        🌍 Loading Interactive World Map for "{location}"...
       </div>
-
     );
-
   }
 
   if (!position) {
-
     return (
-
-      <div className="mt-8 rounded-xl bg-red-500/20 p-8 text-white">
-
-        ❌ Location not found.
-
+      <div className="mt-8 rounded-2xl bg-red-50 p-8 text-center text-red-700 border border-red-200 text-lg font-semibold">
+        ❌ Location coordinates not found for "{location}".
       </div>
-
     );
-
   }
 
   return (
-
-    <div className="mt-8 h-[600px] w-[950px] overflow-hidden rounded-2xl shadow-2xl">
-
-      <MapContainer
-
-        center={[position.lat, position.lng]}
-
-        zoom={13}
-
-        scrollWheelZoom={true}
-
-        className="h-full w-full"
-
-      >
-
-        <TileLayer
-
-          attribution="&copy; OpenStreetMap"
-
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-
-        />
-
-        <Marker
-
-          position={[position.lat, position.lng]}
-
-        >
-
-          <Popup>
-
+    <div className="mt-8 flex flex-col gap-3 w-full max-w-5xl">
+      {/* Header Info Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white px-4 py-3 border border-orange-200 shadow-md">
+        <div className="flex items-center gap-2">
+          <span className="text-sm font-bold text-slate-800">🗺 Interactive World Map</span>
+          <span className="rounded-full bg-orange-100 px-3 py-0.5 text-xs font-mono font-bold text-orange-800 border border-orange-200">
             {location}
+          </span>
+        </div>
+        <span className="text-xs text-slate-500 font-semibold">💡 Scroll to zoom • Drag to pan</span>
+      </div>
 
-          </Popup>
+      {/* Map Canvas Container */}
+      <div className="h-[600px] w-full overflow-hidden rounded-2xl border border-orange-200 shadow-xl relative bg-orange-50">
+        <MapContainer
+          center={[position.lat, position.lng]}
+          zoom={13}
+          scrollWheelZoom={true}
+          className="h-full w-full z-0"
+        >
+          <TileLayer
+            attribution="&copy; OpenStreetMap contributors"
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          />
 
-        </Marker>
-
-      </MapContainer>
-
+          <Marker position={[position.lat, position.lng]}>
+            <Popup>
+              <div className="font-bold text-slate-900 text-sm">
+                📍 {location}
+              </div>
+            </Popup>
+          </Marker>
+        </MapContainer>
+      </div>
     </div>
-
   );
-
 }

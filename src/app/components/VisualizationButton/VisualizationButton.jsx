@@ -18,7 +18,7 @@ export default function VisualizationButton({ type, onClick, isOpen }) {
     return (
       <button
         onClick={onClick}
-        className="mt-6 flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-3 text-base font-bold text-white shadow-lg transition-all hover:from-blue-500 hover:to-indigo-500 hover:scale-105 active:scale-95"
+        className="mt-6 flex items-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 px-6 py-3 text-base font-bold text-white shadow-lg shadow-orange-500/20 transition-all hover:from-orange-600 hover:to-amber-600 hover:scale-105 active:scale-95 cursor-pointer"
       >
         {buttonText}
       </button>
