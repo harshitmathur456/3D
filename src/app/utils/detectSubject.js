@@ -6,7 +6,9 @@ export function detectSubject(query) {
         text.includes("cube") ||
         text.includes("triangle") ||
         text.includes("equation") ||
-        text.includes("graph")
+        text.includes("graph") ||
+        text.includes("plot") ||
+        /[=^+\-*\/]|sin|cos|tan|log|sqrt/i.test(text)
     ) {
         return "📐 Mathematics / 3D Geometry";
     }

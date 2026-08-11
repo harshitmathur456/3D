@@ -1,7 +1,9 @@
 "use client";
 
+import * as THREE from "three";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls } from "@react-three/drei";
+import { OrbitControls, Environment } from "@react-three/drei";
+import ModelLoader from "../ModelLoader/ModelLoader";
 
 /* ---------------- Cube ---------------- */
 
@@ -69,50 +71,57 @@ function Pyramid() {
   );
 }
 
-/* ===================================================== */
-
-export default function ThreeDViewer({ model }) {
+export default function ThreeDViewer({ model, asset }) {
 
   const modelName = model?.toLowerCase() || "";
-  console.log("3D Viewer Model:", modelName);
 
   return (
 
     <div className="mt-8 h-[650px] w-[950px] rounded-2xl overflow-hidden bg-white shadow-2xl">
 
-      <Canvas camera={{ position: [5, 5, 5], fov: 50 }}>
+<Canvas
+  shadows
+  camera={{
+    position: [0, 1.5, 5],
+    fov: 45,
+  }}
+  gl={{
+    antialias: true,
+  }}
+>
 
-        <ambientLight intensity={2} />
+  <color attach="background" args={["#f5f5f5"]} />
 
-        <directionalLight
-          position={[5, 5, 5]}
-          intensity={3}
-        />
+  <ambientLight intensity={2.5} />
 
-        <pointLight
-          position={[-5, 5, 5]}
-          intensity={2}
-        />
+  <directionalLight
+    position={[10, 10, 10]}
+    intensity={5}
+    castShadow
+  />
 
-        {modelName.includes("cube") && <Cube />}
+  <directionalLight
+    position={[-10, 5, -10]}
+    intensity={2}
+  />
 
-        {modelName.includes("sphere") && <Sphere />}
+  <Environment preset="studio" />
 
-        {modelName.includes("cylinder") && <Cylinder />}
+  {asset ? (
+    <ModelLoader asset={asset} />
+  ) : (
+    <>
+      {/* Purane Cube/Sphere wale code */}
+    </>
+  )}
 
-        {modelName.includes("cone") && <Cone />}
+  <OrbitControls
+    autoRotate
+    autoRotateSpeed={1}
+    enableZoom
+  />
 
-        {modelName.includes("torus") && <Torus />}
-
-        {modelName.includes("pyramid") && <Pyramid />}
-
-        <OrbitControls
-          enableZoom
-          enableRotate
-          enablePan
-        />
-
-      </Canvas>
+</Canvas>
 
     </div>
 

@@ -1,32 +1,14 @@
 "use client";
 
-import FlowchartViewer from "../FlowchartViewer/FlowchartViewer";
-import ThreeDViewer from "../ThreeDViewer/ThreeDViewer";
+import dynamic from "next/dynamic";
+
+import registry from "../VisualizationRegistry/VisualizationRegistry";
 
 function detectIntent(reply) {
   const visualization =
-    reply?.visualization?.toLowerCase().trim() || "";
+    reply?.visualization?.trim() || "";
 
-  switch (visualization) {
-
-    case "flowchart":
-      return "FLOWCHART";
-
-    case "3d":
-      return "THREED";
-
-    case "map":
-      return "MAP";
-
-    case "timeline":
-      return "TIMELINE";
-
-    case "image":
-      return "IMAGE";
-
-    default:
-      return "TEXT";
-  }
+  return visualization;
 }
 
 export default function VisualizationRouter({ reply }) {
@@ -35,39 +17,48 @@ export default function VisualizationRouter({ reply }) {
 
   const intent = detectIntent(reply);
 
+  const Viewer = registry[intent];
+
+  if (!Viewer) return null;
+
   switch (intent) {
 
-    case "FLOWCHART":
+    case "Flowchart":
       return (
-        <FlowchartViewer
+        <Viewer
           steps={reply.flowchart}
         />
       );
 
-    case "THREED":
+    case "3D":
       return (
-        <ThreeDViewer
-          model={reply.model}
+        <Viewer
+  model={reply.model}
+  asset={reply.asset}
+/>
+      );
+
+    case "Map":
+      return (
+        <Viewer
+          location={reply.location}
         />
       );
 
-    case "MAP":
+    case "Timeline":
       return (
-        <div className="mt-8 rounded-xl bg-white/10 p-8 text-white text-xl">
-          🗺 Interactive Map Viewer Coming Soon
-        </div>
+        <Viewer
+          timeline={reply.timeline}
+        />
       );
-
-    case "TIMELINE":
-      return (
-        <div className="mt-8 rounded-xl bg-white/10 p-8 text-white text-xl">
-          📅 Timeline Viewer Coming Soon
-        </div>
-      );
+      case "Graph":
+  return (
+    <Viewer
+      equation={reply.equation}
+    />
+  );
 
     default:
       return null;
-
   }
-
 }

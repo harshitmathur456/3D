@@ -41,8 +41,8 @@ const [showVisualization, setShowVisualization] = useState(false);
 
       if (data.success) {
         try {
-          const parsed = responseParser(data.reply);
-          console.log("AI Parsed Response:", parsed);
+          const parsed = responseParser(data.reply, query);
+          console.log("AI Reply:", parsed);
           setReply(parsed);
         } catch (err) {
           console.error("JSON Parse Error:", err);

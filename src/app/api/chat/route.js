@@ -1,11 +1,31 @@
-import systemPrompt from "../../utils/systemPrompt";
 import { askAI } from "../../services/aiService";
+import systemPrompt from "../../utils/systemPrompt";
+import { detectIntent } from "../../../ai/engine/intentEngine";
 
 export async function POST(request) {
   try {
     const { prompt } = await request.json();
 
-    const reply = await askAI(prompt, systemPrompt);
+    const intent = detectIntent(prompt);
+
+console.log("Detected Intent:", intent);
+
+const enhancedPrompt = `
+
+User Intent:
+
+${intent}
+
+User Question:
+
+${prompt}
+
+`;
+
+const reply = await askAI(
+    enhancedPrompt,
+    systemPrompt
+);
 
     return Response.json({
       success: true,

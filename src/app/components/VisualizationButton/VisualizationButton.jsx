@@ -15,6 +15,9 @@ export default function VisualizationButton({ type, onClick }) {
     if (type === "Map") {
       buttonText = "🗺 Open Interactive Map";
     }
+    if (type === "Timeline") {
+        buttonText = "📅 View Timeline";
+      }
   
     return (
   
