@@ -20,17 +20,6 @@ export default function Footer() {
           <span className="rounded-md bg-orange-50/80 px-2.5 py-1 border border-orange-200/60 font-medium">Leaflet</span>
         </div>
 
-        {/* Right Links */}
-        <div className="flex items-center gap-4 text-xs font-bold text-orange-600 hover:text-orange-700">
-          <a
-            href="https://github.com/pdikshit674-cell/Smart-Visual-Learning-"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:underline transition"
-          >
-            GitHub Repository
-          </a>
-        </div>
       </div>
     </footer>
   );
