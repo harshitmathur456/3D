@@ -170,10 +170,10 @@ Always prefer Graph for mathematical equations.
 --------------------------------------------------
 
 If visualization is Flowchart:
-return "flowchart":[{"title":"", "description":""}] (3-8 steps)
+return "flowchart":[{"title":"", "description":"", "details":""}] (3-8 steps)
 
 If visualization is Timeline:
-return "timeline":[{"year":"", "title":"", "description":""}] (4-8 events)
+return "timeline":[{"year":"", "title":"", "description":"", "impact":"", "details":"", "keyFigures":""}] (4-8 events)
 
 Return ONLY valid JSON.
 `;
